@@ -1,0 +1,44 @@
+# Maven
+target/
+*.jar.original
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse / VSCode
+.classpath
+.project
+.settings/
+.factorypath
+.vscode/
+.apt_generated/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Spring Boot devtools
+.spring-boot-devtools.properties
+
+# H2 file DB (au cas ou)
+*.db
+*.mv.db
+*.trace.db
