@@ -1,0 +1,37 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: ms-projet
+          uri: lb://ms-projet
+          predicates:
+            - Path=/api/projets/**, /api/phases/**, /api/kpi/**
+        - id: ms-tache
+          uri: lb://ms-tache
+          predicates:
+            - Path=/api/taches/**
+        - id: ms-user
+          uri: lb://ms-user
+          predicates:
+            - Path=/api/users/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    reactor.netty: WARN
