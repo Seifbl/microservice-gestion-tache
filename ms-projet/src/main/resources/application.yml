@@ -1,0 +1,65 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: ms-projet
+
+  datasource:
+    url: jdbc:h2:mem:projetdb;DB_CLOSE_DELAY=-1;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    defer-datasource-initialization: true
+
+  sql:
+    init:
+      mode: always
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    connection-timeout: 5000
+    listener:
+      simple:
+        auto-startup: true
+        missing-queues-fatal: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+# Noms des microservices coequipiers (a ajuster quand vous les connaitrez)
+app:
+  services:
+    tache: ms-tache
+    user: ms-user
+  rabbitmq:
+    exchange: taskplatform.exchange
+    queues:
+      projet-events: projet.events.queue
+      tache-events: tache.events.queue
+    routing-keys:
+      projet-created: projet.created
+      projet-late: projet.late
+      tache-completed: tache.completed
