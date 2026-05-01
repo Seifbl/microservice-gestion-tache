@@ -1,0 +1,138 @@
+{
+  "info": {
+    "name": "MS-Projet (via API Gateway)",
+    "description": "Toutes les requetes passent par l API Gateway (port 8888)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8888" }
+  ],
+  "item": [
+    {
+      "name": "Projets",
+      "item": [
+        {
+          "name": "GET all projets",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/projets"
+          }
+        },
+        {
+          "name": "GET projet by id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/projets/1"
+          }
+        },
+        {
+          "name": "GET projets filtres",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/projets?statut=EN_COURS&priorite=HAUTE"
+          }
+        },
+        {
+          "name": "POST create projet",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Nouveau projet\",\n  \"description\": \"Demo creation\",\n  \"dateDebut\": \"2026-05-01\",\n  \"dateFinPrevue\": \"2026-08-30\",\n  \"statut\": \"PLANIFIE\",\n  \"priorite\": \"HAUTE\",\n  \"budget\": 25000,\n  \"chefProjetId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/projets"
+          }
+        },
+        {
+          "name": "PUT update projet",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Refonte plateforme v2\",\n  \"description\": \"Mise a jour\",\n  \"dateDebut\": \"2026-01-15\",\n  \"dateFinPrevue\": \"2026-07-30\",\n  \"statut\": \"EN_COURS\",\n  \"priorite\": \"CRITIQUE\",\n  \"budget\": 60000,\n  \"chefProjetId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/projets/1"
+          }
+        },
+        {
+          "name": "DELETE projet",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/projets/3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Phases",
+      "item": [
+        {
+          "name": "GET phases d un projet",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/projets/1/phases"
+          }
+        },
+        {
+          "name": "POST create phase",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Conception\",\n  \"ordre\": 1,\n  \"dateDebut\": \"2026-01-15\",\n  \"dateFin\": \"2026-02-15\",\n  \"pourcentageAvancement\": 30\n}"
+            },
+            "url": "{{baseUrl}}/api/projets/1/phases"
+          }
+        },
+        {
+          "name": "PUT update phase",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Conception detaillee\",\n  \"ordre\": 1,\n  \"dateDebut\": \"2026-01-15\",\n  \"dateFin\": \"2026-02-28\",\n  \"pourcentageAvancement\": 80\n}"
+            },
+            "url": "{{baseUrl}}/api/phases/1"
+          }
+        },
+        {
+          "name": "DELETE phase",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/phases/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "KPI",
+      "item": [
+        {
+          "name": "GET kpi temps reel (Feign vers ms-tache)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/kpi/projets/1"
+          }
+        },
+        {
+          "name": "POST snapshot kpi",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/kpi/projets/1/snapshot"
+          }
+        },
+        {
+          "name": "GET historique kpi",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/kpi/projets/1/historique"
+          }
+        }
+      ]
+    }
+  ]
+}
